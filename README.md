@@ -1,83 +1,53 @@
-# Book Summary Assistant
+# Book Summary & Flashcard Generator
 
-This project is a Streamlit application that allows users to upload PDFs of books and automatically generate:
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Runs on](https://img.shields.io/badge/runs%20on-Google%20Colab-yellow)
+![Powered by](https://img.shields.io/badge/powered%20by-Gemini%201.5%20Flash-8E75B2)
 
-  * Book summaries
+Turn any PDF book into AI-generated **chapter summaries, key insights, and flashcards**, through an interactive Streamlit UI — all from a single Google Colab notebook.
 
-  * Flashcards for key points
+## Features
 
-  * Questions to test understanding
+- 📤 Upload one or more PDF books
+- ✂️ Automatic chapter splitting
+- 📝 Per-chapter summaries and key insights, powered by Gemini 1.5 Flash
+- 🧠 Auto-generated Q&A flashcards for each summarized chapter
+- 💾 Download all generated notes as a single text file
 
-The system uses Google’s Gemini-pro AI for natural language processing and conversational question answering.
+## How It Works
 
-**Features:**
+This runs as a **Google Colab notebook**, not a standalone repo you clone and run locally. `BookSummary.ipynb`:
 
-  * Upload one or multiple book PDFs.
+1. Installs its dependencies (`streamlit`, `pymupdf`, `google-generativeai`, `pyngrok`)
+2. Asks for a Gemini API key and an ngrok authtoken (kept only in the Colab runtime's memory, never written to disk)
+3. Writes out a small Streamlit app and launches it in the background
+4. Tunnels it through ngrok so you get a public URL to open the app in your browser
 
-  * Automatically generate concise summaries of the book content.
+## Getting Started
 
-  * Create flashcards for important topics, concepts, and ideas.
+1. Open [`BookSummary.ipynb`](BookSummary.ipynb) in [Google Colab](https://colab.research.google.com/).
+2. Run the cells in order.
+3. When prompted, enter:
+   - Your **Gemini API key** ([Google AI Studio](https://aistudio.google.com/app/apikey))
+   - Your **ngrok authtoken** ([ngrok.com](https://dashboard.ngrok.com/get-started/your-authtoken))
+4. Click the public URL printed by ngrok to open the app.
+5. Upload a PDF, pick which chapters to summarize, and click **Generate**.
 
-  * Generate questions based on the book content for self-assessment.
+## Sample Output
 
-  * Interactive chat interface to explore summaries, flashcards, and questions.
+| Upload & chapter selection | Generated summary & insights |
+| --- | --- |
+| ![Upload screen](sample-1.png) | ![Chapter summary and key insights](sample-3.png) |
 
-**Prerequisites:**
+| Auto-generated flashcards |
+| --- |
+| ![Flashcards](sample-4.png) |
 
-* Python 3.10 or higher
+## Notes & Limitations
 
-* Streamlit
+- Chapter splitting looks for "Chapter N" style headings; PDFs without them are treated as a single chapter.
+- Each Colab session (and its ngrok URL) is temporary — re-run the notebook to get a fresh link.
 
-* PyPDF2
+## License
 
-* LangChain
-
-* Google Generative AI library
-
-* Google Cloud SDK
-
-**Installation:**
-
-* Clone the repository:
-
-    * git clone <https://github.com/Janit06/BookSummary>
-    * cd BookSummary
-
-
-* Install dependencies:
-
-    * pip install -r requirements.txt
-
-* Run the Streamlit app:
-
-    * streamlit run app.py
-
-* Configure Google Cloud SDK and authenticate. Ensure access to Gemini-pro API.
-
-**Usage:**
-
-* Upload PDF files of books.
-
-* Select the feature you want: Summary, Flashcards, or Questions.
-
-* Interact with the system to get AI-generated content.
-
-**Project Structure:**
-
-* BookSummary.ipynb
-* Sample Image 1 - output image
-* Sample Image 2 - output image
-* Sample Image 3 - output image
-* Sample Image 4 - output image
-
-**References:**
-
-* Streamlit Documentation
-
-* PyPDF2 Documentation
-
-* LangChain Documentation
-
-* Google Cloud SDK
-
-* Gemini-pro API Documentation
+This project is licensed under the [MIT License](LICENSE).

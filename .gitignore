@@ -1,0 +1,17 @@
+# Generated at runtime by the notebook
+app.py
+logs.txt
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# OS generated
+.DS_Store
+Thumbs.db
