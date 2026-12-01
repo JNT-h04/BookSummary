@@ -49,7 +49,9 @@ This runs as a **Google Colab notebook**, not a standalone repo you clone and ru
 - Scanned PDFs (pages saved as images, with no selectable text) cannot be read; the app says so instead of failing.
 - Each Colab session (and its ngrok URL) is temporary — re-run the notebook to get a fresh link.
 - The app calls `gemini-flash-latest`, Google's alias for its newest Flash model, so it keeps working when older
-  model versions are retired. If the alias is ever unavailable it falls back to `gemini-3.8-flash`, then `gemini-3.6-flash`.
+  model versions are retired. If that model is unavailable or overloaded it tries `gemini-3.8-flash`,
+  `gemini-3.6-flash` and `gemini-3.5-flash-lite`, and if all are busy it waits and tries again before
+  showing a short "try again in a minute" message.
 
 ## License
 
