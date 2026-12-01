@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Runs on](https://img.shields.io/badge/runs%20on-Google%20Colab-yellow)
-![Powered by](https://img.shields.io/badge/powered%20by-Gemini%201.5%20Flash-8E75B2)
+![Powered by](https://img.shields.io/badge/powered%20by-Gemini%20Flash-8E75B2)
 
 Turn any PDF book into AI-generated **chapter summaries, key insights, and flashcards**, through an interactive Streamlit UI — all from a single Google Colab notebook.
 
@@ -10,7 +10,7 @@ Turn any PDF book into AI-generated **chapter summaries, key insights, and flash
 
 - 📤 Upload one or more PDF books
 - ✂️ Automatic chapter splitting
-- 📝 Per-chapter summaries and key insights, powered by Gemini 1.5 Flash
+- 📝 Per-chapter summaries and key insights, powered by Gemini Flash
 - 🧠 Auto-generated Q&A flashcards for each summarized chapter
 - 💾 Download all generated notes as a single text file
 
@@ -18,7 +18,7 @@ Turn any PDF book into AI-generated **chapter summaries, key insights, and flash
 
 This runs as a **Google Colab notebook**, not a standalone repo you clone and run locally. `BookSummary.ipynb`:
 
-1. Installs its dependencies (`streamlit`, `pymupdf`, `google-generativeai`, `pyngrok`)
+1. Installs its dependencies (`streamlit`, `pymupdf`, `google-genai`, `pyngrok`)
 2. Asks for a Gemini API key and an ngrok authtoken (kept only in the Colab runtime's memory, never written to disk)
 3. Writes out a small Streamlit app and launches it in the background
 4. Tunnels it through ngrok so you get a public URL to open the app in your browser
@@ -47,6 +47,8 @@ This runs as a **Google Colab notebook**, not a standalone repo you clone and ru
 
 - Chapter splitting looks for "Chapter N" style headings; PDFs without them are treated as a single chapter.
 - Each Colab session (and its ngrok URL) is temporary — re-run the notebook to get a fresh link.
+- The app calls `gemini-flash-latest`, Google's alias for its newest Flash model, so it keeps working when older
+  model versions are retired. If the alias is ever unavailable it falls back to `gemini-3.8-flash`, then `gemini-3.6-flash`.
 
 ## License
 
